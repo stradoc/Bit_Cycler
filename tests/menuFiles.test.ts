@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LESSONS } from '../game/src/data/lessons.ts';
 import { ERAS } from '../game/src/ui/eras.ts';
-import { banner, commandLine, CREDITS, fileName, filePath, folderPath, listCommand, listingLine, readCommand, README } from '../game/src/data/menuFiles.ts';
+import { SMALLWARE } from '../game/src/data/companies.ts';
+import { banner, blockPixels, commandLine, CREDITS, fileName, filePath, folderPath, listCommand, listingLine, readCommand, README } from '../game/src/data/menuFiles.ts';
 
 test('files and folders are named the way each era listed them', () => {
   assert.equal(fileName('CONTINUE', 'EXE', ERAS[1]), 'CONTINUE.EXE');
@@ -46,6 +47,15 @@ test('README and CREDITS fit the viewer, a page at a time, under a title in bloc
 test('block letters: two pixel rows to a line, with half blocks', () => {
   // T is a full top row, then its stem: top half lit across, then full blocks down the middle.
   assert.deepEqual(banner('T'), ['▀▀█▀▀', '  █  ', '  ▀  ']);
+});
+
+test("the boot's splash spells the operating system in block letters, lowercase too", () => {
+  for (const letter of SMALLWARE.os) assert.ok(blockPixels(letter).join('').includes('#'), `${letter} has a drawing`);
+  const splash = banner(SMALLWARE.os);
+  assert.equal(splash.length, 3);
+  assert.ok(splash.every((line) => line.length === splash[0].length));
+  // Lowercase sits a pixel below the capitals' top: S's top row is lit, m's isn't.
+  assert.equal(blockPixels('m')[0], '.....');
 });
 
 test('README.TXT calls it status, as the game does', () => {

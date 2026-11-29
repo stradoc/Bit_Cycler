@@ -139,6 +139,15 @@ Technology and design decisions, with the reason for each (`RULES.md` rule 3). A
 | 2026-10-30 | **The glow adds to the picture** (Phaser's bloom runs at half strength, the result doubled) and **the CRT overlay blends as soft light** | Phaser's bloom averages the picture with its blur, which halved the letters' brightness; this keeps the halo and makes the letters bright |
 | 2026-11-03 | **Mac players start the game by double-clicking `Play Bit Cycler.command`**, which runs `tools/serve-mac.py` (Python's own web server, the twin of `serve-windows.ps1`: localhost only, ports 8000-8020, no caching) and opens the browser | User: "can you add an executable for mac? similar to the .bat already present". Python is already the project's `npm run serve` tool; macOS asks to install Apple's Command Line Tools the first time if it has no Python yet |
 
+## 2026-11-30 (later)
+
+### The boot's splash: SmallOS, slower
+- **Why** (user): "slow down the smallware logo, and get rid of the text under it", and Smallware's computers run an operating system: the splash says SmallOS, in its own mixed-case style.
+- `SMALLWARE.os` (`data/companies.ts`) names the operating system; `BootScene.splash` spells it with `banner`, which gained lowercase `a`, `l` and `m` (`BLOCK_LETTERS`, a pixel lower than the capitals, `l` 3 wide). The company is still Smallware everywhere else (mail, BIOS, the lease).
+- Slower: a line every 280 ms (was 120), then held 1.6 s once in place (`SPLASH_HOLD_MS`; 70% after the first boot) or for the chime, whichever is longer. The tagline under it is gone (the main menu still shows it).
+- Tests: a new one in `tests/menuFiles.test.ts` (every letter of the name has a drawing; the banner's three lines are even). 300 pass; build and both type checks clean.
+- Checked in headless Edge in the 8-, 32- and 64-bit eras: SmallOS climbs in 8 steps over about 2.3 s and holds before the menu.
+
 ## 2026-11-30
 
 ### Credits: the team's names (release 1.1.1)
