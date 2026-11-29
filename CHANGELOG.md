@@ -139,6 +139,12 @@ Technology and design decisions, with the reason for each (`RULES.md` rule 3). A
 | 2026-10-30 | **The glow adds to the picture** (Phaser's bloom runs at half strength, the result doubled) and **the CRT overlay blends as soft light** | Phaser's bloom averages the picture with its blur, which halved the letters' brightness; this keeps the halo and makes the letters bright |
 | 2026-11-03 | **Mac players start the game by double-clicking `Play Bit Cycler.command`**, which runs `tools/serve-mac.py` (Python's own web server, the twin of `serve-windows.ps1`: localhost only, ports 8000-8020, no caching) and opens the browser | User: "can you add an executable for mac? similar to the .bat already present". Python is already the project's `npm run serve` tool; macOS asks to install Apple's Command Line Tools the first time if it has no Python yet |
 
+## 2026-11-30
+
+### Credits: the team's names (release 1.1.1)
+- CREDITS.TXT's first page now lists the team: Stewart Greathouse, Javin Vezinat, Ishaan Acharya, Phuc Dinh and Dimani Richardson. SOUND AND MUSIC moved to the last page to keep each page within 10 lines. The same names are in `game/README.md`'s credits and the course entry's `authors`.
+- 299 tests pass; build and both type checks clean.
+
 ## 2026-11-29 (later)
 
 ### The lease: the calendar's purpose, and an ending
