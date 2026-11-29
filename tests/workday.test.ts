@@ -156,7 +156,7 @@ test('the calendar remembers each finished day, and marks the days offers end on
   assert.equal(progress.history.length, WORKDAY.historyDays);
   assert.equal(progress.history.at(-1)?.day, progress.day - 1);
   // Every offer on the board ends today or tomorrow, and the calendar says so.
-  const marked = [progress.day, progress.day + 1].flatMap((day) => eventsOn(progress, day).flatMap((event) => event.offers));
+  const marked = [progress.day, progress.day + 1].flatMap((day) => eventsOn(progress, day).flatMap((event) => (event.kind === 'offers-end' ? event.offers : [])));
   assert.equal(marked.length, progress.board.length);
   // Each offer says who it's from and what it pays now.
   for (const offer of marked) assert.match(offer, / \$[\d,]+$/);

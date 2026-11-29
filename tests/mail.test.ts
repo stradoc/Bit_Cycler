@@ -29,7 +29,7 @@ test('every email is well made', () => {
   assert.equal(new Set(EMAILS.map((email) => email.id)).size, EMAILS.length, 'ids are unique');
   for (const email of EMAILS) assert.ok(email.from && email.subject && email.body.length > 0, email.id);
   const starts = EMAILS.filter((email) => email.when.kind === 'start').map((email) => email.id);
-  assert.deepEqual(starts, ['welcome', 'orientation']);
+  assert.deepEqual(starts, ['welcome', 'orientation', 'lease']);
   for (const company of COMPANIES) {
     const counts = EMAILS.flatMap((email) => (email.when.kind === 'jobs' && email.when.company === company.id ? [email.when.count] : []));
     assert.deepEqual(counts, [1, 5, 15], company.id);
@@ -48,13 +48,14 @@ test('every email fits its panel', () => {
   }
 });
 
-test('a new game starts with the welcome and orientation, unread', () => {
+test('a new game starts with the welcome, orientation and the lease, unread', () => {
   const start = newCampaign();
   assert.deepEqual(start.mail, [
     { id: 'welcome', day: 1, read: false },
     { id: 'orientation', day: 1, read: false },
+    { id: 'lease', day: 1, read: false },
   ]);
-  assert.equal(unreadCount(start), 2);
+  assert.equal(unreadCount(start), 3);
 });
 
 test('delivering is idempotent', () => {
@@ -80,14 +81,14 @@ test("each reputation level brings Smallware's note", () => {
 test('reading marks one email read; an unknown one changes nothing', () => {
   const start = newCampaign();
   const read = readMail(start, 'orientation');
-  assert.deepEqual(read.mail.map((each) => each.read), [false, true]);
-  assert.equal(unreadCount(read), 1);
+  assert.deepEqual(read.mail.map((each) => each.read), [false, true, false]);
+  assert.equal(unreadCount(read), 2);
   assert.equal(readMail(start, 'nothing'), start);
 });
 
 test('a save from before the inbox gets its welcome once', () => {
   const old = deliverMail({ ...NEW_GAME, day: 9, mail: [] });
-  assert.deepEqual(old.mail.map((each) => each.id), ['welcome', 'orientation']);
+  assert.deepEqual(old.mail.map((each) => each.id), ['welcome', 'orientation', 'lease']);
   assert.equal(deliverMail(old), old);
 });
 
@@ -104,8 +105,8 @@ test("a company's thanks never claims the work was on time: late jobs count towa
 test('an opened email can be marked unread again; an unknown or unread one changes nothing', () => {
   const read = readMail(newCampaign(), 'welcome');
   const again = markUnread(read, 'welcome');
-  assert.deepEqual(again.mail.map((each) => each.read), [false, false]);
-  assert.equal(unreadCount(again), 2);
+  assert.deepEqual(again.mail.map((each) => each.read), [false, false, false]);
+  assert.equal(unreadCount(again), 3);
   assert.equal(markUnread(again, 'welcome'), again);
   assert.equal(markUnread(again, 'nothing'), again);
 });
