@@ -27,8 +27,6 @@ export function bootScript(progress, slot, era) {
     // The programs come off a floppy or a hard drive; an SSD is silent.
     const drive = computer.drive === 'ssd' ? undefined : computer.drive;
     const loading = { kind: 'scroll', lines: programListing(progress), sound: drive };
-    // The computer is one of Smallware's: its door comes up first, a line at a time.
-    const door = [...SMALLWARE.logo.map((line) => print(line, 40)), print('')];
     if (computer.shell) {
         // A modern boot log in a terminal window, then a shell.
         const ok = (text) => ({ kind: 'print', text, tag: 'OK', pause: 90 });
@@ -44,7 +42,6 @@ export function bootScript(progress, slot, era) {
             ]
             : [ok('Detected CPU: not configured')];
         return [
-            ...door,
             ...lines,
             ok('Reached target: contracts'),
             print(''),
@@ -66,7 +63,7 @@ export function bootScript(progress, slot, era) {
             ...(facts.wear ? [print(`WARNING: CHIP WORN, ${facts.wear}`, 300)] : []),
         ]
         : [memory, print('CPU:    NOT CONFIGURED')];
-    const head = [...door, print(computer.bios, 200), print(''), ...report, print('')];
+    const head = [print(computer.bios, 200), print(''), ...report, print('')];
     if (computer.drive === 'floppy') {
         // An early micro booting from a floppy: a one-letter drive prompt.
         return [

@@ -124,9 +124,8 @@ export const CLOCK = {
  * The L1 goes on sale once your clock outruns RAM (a trip takes over a
  * cycle); each level after it once your chip is `bits` wide, when the data
  * outgrows the level above (a 32-bit job's 128 bytes, a 64-bit job's 256).
- * `later` is what the shop says before it's on sale. `wip`: still being
- * reworked (WIP_PARTS). `sizes`: the level's size steps, on sale one at a
- * time once it's in: `sizes[i]` buys step i + 1, which makes each block
+ * `later` is what the shop says before it's on sale. `sizes`: the level's
+ * size steps, on sale one at a time once it's in: `sizes[i]` buys step i + 1, which makes each block
  * `blockBytes` (the lines stay as they are, so the cache doubles), like
  * CLOCK's prices. Prices are provisional until the balance pass.
  */
@@ -137,7 +136,6 @@ export const MEMORY_PARTS = [
         price: 500,
         bits: 8,
         lessonId: 'cache',
-        wip: false,
         sizes: [
             { blockBytes: 8, price: 400 },
             { blockBytes: 16, price: 800 },
@@ -151,7 +149,6 @@ export const MEMORY_PARTS = [
         price: 800,
         bits: 32,
         lessonId: 'l2',
-        wip: true,
         sizes: [
             { blockBytes: 32, price: 600 },
             { blockBytes: 64, price: 1200 },
@@ -165,7 +162,6 @@ export const MEMORY_PARTS = [
         price: 1500,
         bits: 64,
         lessonId: 'l3',
-        wip: true,
         sizes: [
             { blockBytes: 128, price: 900 },
             { blockBytes: 256, price: 1800 },
@@ -177,17 +173,9 @@ export const MEMORY_PARTS = [
 /**
  * Every cache level's size steps (MEMORY_PARTS' `sizes`, bought one at a
  * time once the level is in) share one lesson, played the first time any is
- * bought, and are still being reworked (`wip`, WIP_PARTS).
+ * bought.
  */
-export const CACHE_SIZE = { lessonId: 'size', wip: true };
-/**
- * Work in progress: parts that are in the game but still being reworked
- * (`wip` above). The shop and BRIEFS mark them and their lessons WIP. The
- * size steps and the L2 and L3 (user, 2026-11-02): first-use misses
- * interrupt the song too often once the data is wide, and TICK's lessons
- * on them are too technical for players new to computers (ROADMAP.md).
- */
-export const WIP_PARTS = [...MEMORY_PARTS, CACHE_SIZE].filter((part) => part.wip);
+export const CACHE_SIZE = { lessonId: 'size' };
 /** Unlocks H (overclocking past the rated clock) in songs. Underclocking (G) is always allowed. */
 export const OVERCLOCKING_PRICE = 400;
 /** Coolers: how far above ambient a busy chip settles at its rated clock (°C; 30 with the stock cooler). */

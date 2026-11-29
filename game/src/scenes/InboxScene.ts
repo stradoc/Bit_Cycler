@@ -13,9 +13,9 @@ import { ALPHA, LAYOUT, TEXT } from '../ui/theme.ts';
 /** The mail program's width: a column of text from the left edge to the right. */
 const LEFT = 60;
 const RIGHT = 900;
-/** The inbox: Smallware's profile at the top (its door, the mail's count, its status), then the list under its column headings. */
+/** The inbox: Smallware's profile at the top (the mail's count, its status), then the list under its column headings. */
 const TOP = 92;
-/** Where the status line sits: right-aligned, level with the door's middle. */
+/** Where the status line sits: right-aligned, level with the profile's middle. */
 const STATUS_Y = 138;
 const RULE_Y = 198;
 const HEADINGS_Y = 212;
@@ -36,8 +36,8 @@ type InboxData = { readonly open?: string; readonly selected?: number };
  * columns: an envelope for unread mail ([*], bright) or read ([ ], dim), who
  * it's from, the subject and the day. Enter opens one full-screen, which
  * marks it read; U marks it unread again. The top of the inbox is the
- * company's profile: its door, how much mail is unread, and its status (by
- * name only; its 3D badge is on the board). Each view is the scene
+ * company's profile: how much mail is unread, and its status (by name
+ * only). Each view is the scene
  * started again with its data (InboxData).
  */
 export class InboxScene extends Screen {
@@ -83,11 +83,10 @@ export class InboxScene extends Screen {
 
   private showList(selected?: number): void {
     const progress = getProgress();
-    // The profile: the door, the count, and the status.
-    this.textAt(LEFT, TOP, SMALLWARE.logo.join('\n'), TEXT.small).setLineSpacing(0).setLetterSpacing(0.01).setPadding({ bottom: 4 }).setColor(cssColor(this.era.accent));
+    // The profile: the count, and the status.
     const unread = unreadCount(progress);
-    this.textAt(LEFT + 120, TOP + 20, 'INBOX', TEXT.title - 4).setFontStyle('bold');
-    this.textAt(LEFT + 120, TOP + 56, `${unread} UNREAD, ${this.mail.length} MESSAGE${this.mail.length === 1 ? '' : 'S'}`, TEXT.body).setAlpha(unread > 0 ? 1 : ALPHA.subtitle);
+    this.textAt(LEFT, TOP + 20, 'INBOX', TEXT.title - 4).setFontStyle('bold').setColor(cssColor(this.era.accent));
+    this.textAt(LEFT, TOP + 56, `${unread} UNREAD, ${this.mail.length} MESSAGE${this.mail.length === 1 ? '' : 'S'}`, TEXT.body).setAlpha(unread > 0 ? 1 : ALPHA.subtitle);
     this.textAt(RIGHT, STATUS_Y, statusLine(progress.reputation), TEXT.body).setOrigin(1, 0.5).setFontStyle('bold');
     this.rule(RULE_Y);
     // The column headings, lined up with the rows' text (after the list's two-character cursor and the envelope).

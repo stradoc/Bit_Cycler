@@ -30,7 +30,7 @@ import { programByName, TUTORIAL_PROGRAM } from '../data/programs.ts';
 import { generateProgram } from './generator.ts';
 import { showcaseJob } from './showcase.ts';
 import type { SkillJob } from '../rhythm/skills.ts';
-import { formatDuration, formatMhz, wipLabel } from '../format.ts';
+import { formatDuration, formatMhz } from '../format.ts';
 import { tierByNumber, type Tier } from '../data/tiers.ts';
 import { cpuFor, trace } from './cpu.ts';
 import { cacheBytes, cachesBelow, cacheShape, cacheWords, missNs, MEMORY_TIMING, ramCycles, type CacheShape, type LowerCache } from './memory.ts';
@@ -549,7 +549,7 @@ export function shopItems(progress: Progress): ShopItem[] {
     items.push({
       key: part.id,
       group: 'MEMORY',
-      name: wipLabel(part.name, part.wip),
+      name: part.name,
       price: part.price,
       state: owned ? 'owned' : ready ? 'buy' : 'later',
       lessonId: part.lessonId,
@@ -604,7 +604,7 @@ function sizeItem(progress: Progress, level: number): ShopItem {
     apply: (p: Progress) => ({ ...p, cacheSizes: p.cacheSizes.map((n, i) => (i === level ? Math.min(part.sizes.length, n + 1) : n)) }),
   } as const;
   if (!next) {
-    return { ...base, name: wipLabel(`${name} SIZE: ${cacheBytes(now)} BYTES`, CACHE_SIZE.wip), price: 0, state: 'max', about: `Your ${name} is as big as it gets: ${cacheWords(now)}.` };
+    return { ...base, name: `${name} SIZE: ${cacheBytes(now)} BYTES`, price: 0, state: 'max', about: `Your ${name} is as big as it gets: ${cacheWords(now)}.` };
   }
   const cost =
     level === 0
@@ -612,7 +612,7 @@ function sizeItem(progress: Progress, level: number): ShopItem {
       : ` It hands the L1 its block as fast as before, so a bigger block costs no time.`;
   return {
     ...base,
-    name: wipLabel(`${name} SIZE: ${cacheBytes(next)} BYTES`, CACHE_SIZE.wip),
+    name: `${name} SIZE: ${cacheBytes(next)} BYTES`,
     price: part.sizes[steps].price,
     state: owned ? 'buy' : 'later',
     lessonId: owned && !hasSeen(progress, CACHE_SIZE.lessonId) ? CACHE_SIZE.lessonId : undefined,

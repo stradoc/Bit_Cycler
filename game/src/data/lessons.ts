@@ -1,5 +1,4 @@
 import { cachesBelow, cacheShape, L1_BASE, type CacheShape, type LowerCache } from '../sim/memory.ts';
-import { WIP_PARTS } from './economy.ts';
 import type { TierOptions } from './tiers.ts';
 
 // The lessons: what TICK teaches, one idea at a time, as a tour of the song
@@ -58,8 +57,3 @@ export const LESSONS: Readonly<Record<string, Lesson>> = Object.fromEntries(
     { id: 'deep', title: 'THE DEEP PIPELINE', scene: 'pipeline', options: { forwarding: true, guessing: true, deep: true }, practice: true },
   ] satisfies Lesson[]).map((lesson) => [lesson.id, lesson]),
 );
-
-/** A lesson about a part still being reworked (WIP_PARTS in data/economy.ts), marked WIP where it's listed. */
-export function isWip(lessonId: string): boolean {
-  return WIP_PARTS.some((part) => part.lessonId === lessonId);
-}

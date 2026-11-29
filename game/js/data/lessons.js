@@ -1,5 +1,4 @@
 import { cachesBelow, cacheShape, L1_BASE } from '../sim/memory.js';
-import { WIP_PARTS } from './economy.js';
 export const LESSONS = Object.fromEntries([
     { id: 'tier1', title: 'LESSON 1: HOW A CPU RUNS A PROGRAM', scene: 'pipeline', options: { singleCycle: true }, practice: true },
     { id: 'tier2', title: 'LESSON 2: PIPELINING', scene: 'pipeline', practice: true },
@@ -17,8 +16,4 @@ export const LESSONS = Object.fromEntries([
     { id: 'l3', title: 'THE L3 CACHE', scene: 'pipeline', options: { forwarding: true, l1: L1_BASE, lowerCaches: cachesBelow(2), program: 'SUM BIG NUMBERS' }, practice: true },
     { id: 'deep', title: 'THE DEEP PIPELINE', scene: 'pipeline', options: { forwarding: true, guessing: true, deep: true }, practice: true },
 ].map((lesson) => [lesson.id, lesson]));
-/** A lesson about a part still being reworked (WIP_PARTS in data/economy.ts), marked WIP where it's listed. */
-export function isWip(lessonId) {
-    return WIP_PARTS.some((part) => part.lessonId === lessonId);
-}
 //# sourceMappingURL=lessons.js.map

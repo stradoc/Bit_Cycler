@@ -138,6 +138,18 @@ Technology and design decisions, with the reason for each (`RULES.md` rule 3). A
 | 2026-10-30 | **The glow adds to the picture** (Phaser's bloom runs at half strength, the result doubled) and **the CRT overlay blends as soft light** | Phaser's bloom averages the picture with its blur, which halved the letters' brightness; this keeps the halo and makes the letters bright |
 | 2026-11-03 | **Mac players start the game by double-clicking `Play Bit Cycler.command`**, which runs `tools/serve-mac.py` (Python's own web server, the twin of `serve-windows.ps1`: localhost only, ports 8000-8020, no caching) and opens the browser | User: "can you add an executable for mac? similar to the .bat already present". Python is already the project's `npm run serve` tool; macOS asks to install Apple's Command Line Tools the first time if it has no Python yet |
 
+## 2026-11-29
+
+### Submission polish
+- **Why** (user): before the Nov 30 deadline, "get rid of the WIP, get everything else done except the credits", and three changes: no Smallware door logos, no 3D status badge, and the boot's splash saying SMALLWARE (the main menu still types BIT CYCLER), climbing up from the bottom a line at a time "as if you were scrolling by tapping your arrow key up".
+- **WIP marks gone**: `wip`, `WIP_PARTS`, `isWip` and `wipLabel` are deleted, so the cache levels and size steps are named plainly in the shop, BRIEFS and the developer screen; the player README's two "work in progress" notes are gone. The rework itself (how often memory waits stop the song, plainer L2 and L3 lessons) stays open in `ROADMAP.md`.
+- **No door**: `SMALLWARE.logo` is gone; the boot no longer prints it before the BIOS line, and the inbox's profile is the INBOX heading, the count and the status.
+- **No badge**: `visual/badge3d.ts` (and its compiled files and tests) deleted; the board's calendar page stands alone, the first-day tour lost its badge step (`BoardTarget` `badge`), FAMOUS's email no longer mentions it.
+- **The splash**: `BootScene.splash` spells `SMALLWARE.name` in block letters (`W` added to `BLOCK_LETTERS`), starting below the screen and jumping up one line of its text every `SPLASH_STEP_MS` (120 ms) with the arrow key's `move` sound, no in-betweens; the tagline fades in once it's in place.
+- **Submission files**: `game/thumbnail.png` (the green-CRT main menu, 800x450, 248 KB); `game/README.md`'s concepts covered (each with the textbook's chapter), what's simplified, and how it was developed.
+- Checked: build, both type checks and the strict check, all 289 tests (the badge's two and the WIP test removed); headless Edge: the boot in the 8-bit and 64-bit eras (no door, the splash climbing in steps then settling), the board in two eras without the badge, the inbox, the shop's cache lines without WIP.
+- **Not checked:** the splash's steps and their sound at full frame rate (headless runs Phaser's timers slowly).
+
 ## 2026-11-16 (later)
 
 ### The status badge on the board

@@ -4,7 +4,6 @@ import { CHIPS, CLOCK, DATA_WIDTHS, GRADES, JOBS_PER_COMPANY, MEMORY_PARTS, WORK
 import { bitsOf } from '../game/src/sim/generator.ts';
 import { finishJob } from '../game/src/sim/workday.ts';
 import { programByName } from '../game/src/data/programs.ts';
-import { isWip, LESSONS } from '../game/src/data/lessons.ts';
 import { formatCount, formatDuration, formatMhz, formatMoney } from '../game/src/format.ts';
 import {
   bitsName,
@@ -250,7 +249,7 @@ test('size steps: one at a time once their level is in, the lesson once, then ma
   assert.ok(two);
   assert.deepEqual(two.cacheSizes, [2, 0, 0]);
   const top = item(two, 'l1size');
-  assert.deepEqual([top?.state, top?.price, top?.name], ['max', 0, 'L1 SIZE: 64 BYTES (WIP)']);
+  assert.deepEqual([top?.state, top?.price, top?.name], ['max', 0, 'L1 SIZE: 64 BYTES']);
   assert.equal(buy(two, 'l1size'), null);
   assert.deepEqual(two.cacheSizes, [2, 0, 0]);
   assert.equal(cacheOf({ ...two, cacheLevels: 0 }), undefined);
@@ -302,14 +301,6 @@ test('the L2 and L3: each on sale after the level above it, once the chip is wid
   // The board's estimates use them: a 32-bit job that outgrows the L1 is quicker with the L2 behind it.
   const fast: Progress = { ...wide, clockLevel: 9 };
   assert.ok(cpiFor('TWO PASSES', { ...fast, cacheLevels: 2 }) < cpiFor('TWO PASSES', fast));
-});
-
-test('parts still being reworked are marked WIP in the shop, and their lessons too', () => {
-  const all = shopItems({ ...withEverything(NEW_GAME), money: 0 });
-  const name = (key: string) => all.find((item) => item.key === key)?.name ?? '';
-  for (const key of ['l1size', 'l2', 'l2size', 'l3', 'l3size']) assert.match(name(key), / \(WIP\)$/, key);
-  for (const key of ['l1', 'superscalar', 'clock']) assert.doesNotMatch(name(key), /WIP/, key);
-  assert.deepEqual(Object.keys(LESSONS).filter(isWip).sort(), ['l2', 'l3', 'size']);
 });
 
 test('the board is endless: finishing a contract pays and puts a new one in its place', () => {

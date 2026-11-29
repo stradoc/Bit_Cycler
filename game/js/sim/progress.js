@@ -5,7 +5,7 @@ import { BASE_MHZ, CACHE_SIZE, CHIPS, DATA_WIDTHS, CLOCK, CONTRACTS_PER_GRADE, J
 import { programByName, TUTORIAL_PROGRAM } from '../data/programs.js';
 import { generateProgram } from './generator.js';
 import { showcaseJob } from './showcase.js';
-import { formatDuration, formatMhz, wipLabel } from '../format.js';
+import { formatDuration, formatMhz } from '../format.js';
 import { tierByNumber } from '../data/tiers.js';
 import { cpuFor, trace } from './cpu.js';
 import { cacheBytes, cachesBelow, cacheShape, cacheWords, missNs, MEMORY_TIMING, ramCycles } from './memory.js';
@@ -386,7 +386,7 @@ export function shopItems(progress) {
         items.push({
             key: part.id,
             group: 'MEMORY',
-            name: wipLabel(part.name, part.wip),
+            name: part.name,
             price: part.price,
             state: owned ? 'owned' : ready ? 'buy' : 'later',
             lessonId: part.lessonId,
@@ -441,14 +441,14 @@ function sizeItem(progress, level) {
         apply: (p) => ({ ...p, cacheSizes: p.cacheSizes.map((n, i) => (i === level ? Math.min(part.sizes.length, n + 1) : n)) }),
     };
     if (!next) {
-        return { ...base, name: wipLabel(`${name} SIZE: ${cacheBytes(now)} BYTES`, CACHE_SIZE.wip), price: 0, state: 'max', about: `Your ${name} is as big as it gets: ${cacheWords(now)}.` };
+        return { ...base, name: `${name} SIZE: ${cacheBytes(now)} BYTES`, price: 0, state: 'max', about: `Your ${name} is as big as it gets: ${cacheWords(now)}.` };
     }
     const cost = level === 0
         ? ` Each trip to RAM takes ${missNs(next) - missNs(now)} ns longer, to send the bigger block.`
         : ` It hands the L1 its block as fast as before, so a bigger block costs no time.`;
     return {
         ...base,
-        name: wipLabel(`${name} SIZE: ${cacheBytes(next)} BYTES`, CACHE_SIZE.wip),
+        name: `${name} SIZE: ${cacheBytes(next)} BYTES`,
         price: part.sizes[steps].price,
         state: owned ? 'buy' : 'later',
         lessonId: owned && !hasSeen(progress, CACHE_SIZE.lessonId) ? CACHE_SIZE.lessonId : undefined,
