@@ -15,8 +15,8 @@ From the rubric check (2026-10-29). Everything else the spec requires is met: br
 - [ ] **Every teammate commits their own work**: only students who actively contribute get credit, and all commits so far come from one account
 - [ ] **Outside playtest**: someone new plays from the title through tier 3; fix what they trip on; tune the timing windows (see "Needs a real browser")
 - [ ] **Textbook check**: stall counts, forwarding, branch penalty, CPU time, the power wall and every latency figure against Patterson & Hennessy; label what's stylized (the tempo curve, wear, overheat limits)
-- [x] **Team names** (Stewart Greathouse, Javin Vezinat, Ishaan Acharya, Phuc Dinh, Dimani Richardson, Z3k; 2026-11-29): in CREDITS.TXT (`data/menuFiles.ts`), `game/README.md`'s credits and `games.yml`'s `authors`
-- [ ] **Submission**: a `games.yml` entry (title, authors, topic, description, learning_objective, game_url, thumbnail), copy `game/` to `games/bit-cycler/`, test on the course repo's GitHub Pages (the team repo's own copy is live at https://stradoc.github.io/Bit_Cycler/game/), pull request by Nov 30
+- [x] **Team names** (Stewart Greathouse, Javin Vezinat, Ishaan Acharya, Phuc Dinh, Dimani Richardson, Izek Robles; 2026-11-30): in CREDITS.TXT (`data/menuFiles.ts`), `game/README.md`'s credits and `games.yml`'s `authors`
+- [x] **Submission** (2026-11-29): pull request https://github.com/riseatlsu/CSC-3501-Fall-2026/pull/2 from `stradoc/CSC-3501-Fall-2026`'s `bit-cycler` branch: `games/bit-cycler/` (release 1.1.3, 4.7 MB) and the `games.yml` entry. Still to see: the course site's own GitHub Pages once it's merged. Another team's entry (PR #1) goes in the same place in `games.yml`, so whichever is merged second needs both entries kept
 
 ## Next up
 

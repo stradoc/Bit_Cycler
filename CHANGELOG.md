@@ -139,6 +139,12 @@ Technology and design decisions, with the reason for each (`RULES.md` rule 3). A
 | 2026-10-30 | **The glow adds to the picture** (Phaser's bloom runs at half strength, the result doubled) and **the CRT overlay blends as soft light** | Phaser's bloom averages the picture with its blur, which halved the letters' brightness; this keeps the halo and makes the letters bright |
 | 2026-11-03 | **Mac players start the game by double-clicking `Play Bit Cycler.command`**, which runs `tools/serve-mac.py` (Python's own web server, the twin of `serve-windows.ps1`: localhost only, ports 8000-8020, no caching) and opens the browser | User: "can you add an executable for mac? similar to the .bat already present". Python is already the project's `npm run serve` tool; macOS asks to install Apple's Command Line Tools the first time if it has no Python yet |
 
+## 2026-11-30
+
+### The sixth teammate's name (release 1.1.4)
+- Z3k, credited in 1.1.3, is Izek Robles: his name in CREDITS.TXT (IZEK ROBLES), `game/README.md`'s credits and the course entry's `authors`, and the pull request (#2) updated to match.
+- 300 tests pass; build and both type checks clean.
+
 ## 2026-11-29 (evening)
 
 ### The boot's splash: SmallOS, slower (release 1.1.2)
@@ -149,8 +155,13 @@ Technology and design decisions, with the reason for each (`RULES.md` rule 3). A
 - Checked in headless Edge in the 8-, 32- and 64-bit eras: SmallOS climbs in 8 steps over about 2.3 s and holds before the menu.
 
 ### Credits: the team's names (releases 1.1.1 and 1.1.3)
-- CREDITS.TXT's first page now lists the team: Stewart Greathouse, Javin Vezinat, Ishaan Acharya, Phuc Dinh, Dimani Richardson and Z3k (the sixth teammate, an exception to the group size of 5; added in 1.1.3). SOUND AND MUSIC moved to the last page to keep each page within 10 lines. The same names are in `game/README.md`'s credits and the course entry's `authors`.
+- CREDITS.TXT's first page now lists the team: Stewart Greathouse, Javin Vezinat, Ishaan Acharya, Phuc Dinh, Dimani Richardson and Izek Robles (the sixth teammate, an exception to the group size of 5: added in 1.1.3 under his handle, Z3k; his name since 1.1.4). SOUND AND MUSIC moved to the last page to keep each page within 10 lines. The same names are in `game/README.md`'s credits and the course entry's `authors`.
 - 300 tests pass; build and both type checks clean.
+
+### Submitted
+- Pull request https://github.com/riseatlsu/CSC-3501-Fall-2026/pull/2 ("CSC 3501 Game Submission — Bit Cycler"), from the fork's `bit-cycler` branch: `games/bit-cycler/` (a copy of `game/` at release 1.1.3: 323 files, 4.7 MB; thumbnail 800×450 PNG, 248 KB) and one entry in `_data/games.yml` with six authors. GitHub reports it mergeable.
+- Checked against the assignment before opening: the required files, size, thumbnail, the entry's seven fields, every path's exact case and no absolute paths (GitHub Pages is case-sensitive, the course site sits under `/CSC-3501-Fall-2026/`), and nothing Jekyll would skip or process (names starting `_` or `.`, Liquid tags, front matter).
+- **Not checked:** the course gallery's card and link on its own GitHub Pages (only after merging).
 
 ## 2026-11-29 (later)
 
